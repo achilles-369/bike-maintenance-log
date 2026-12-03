@@ -1,0 +1,46 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum WorkType {
+  oil_change
+  oil_filter
+  chain
+  sprocket
+  battery
+  tire
+  brake_pad
+}
+
+model Bike {
+  id                   String   @id @default(cuid())
+  modelName            String
+  deliveredOn          DateTime
+  odometerAtDeliveryKm Int
+  currentOdometerKm    Int
+
+  records MaintenanceRecord[]
+}
+
+model MaintenanceRecord {
+  id          String   @id @default(cuid())
+  bikeId      String
+  performedOn DateTime
+  odometerKm  Int
+  workType    WorkType
+  note        String
+
+  bike Bike @relation(fields: [bikeId], references: [id])
+
+  @@index([bikeId, workType, performedOn])
+}

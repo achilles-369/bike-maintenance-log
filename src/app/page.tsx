@@ -1,31 +1,24 @@
-export default function Home() {
+import { BikeSummary } from "@/components/bike/bike-summary";
+import { IntervalList } from "@/components/dashboard/interval-list";
+import { HistoryList } from "@/components/maintenance/history-list";
+import { getDashboard } from "@/data/get-dashboard";
+
+export default async function Home() {
+  const dashboard = await getDashboard("bike-zx10r");
+
   return (
-    <main className="min-h-screen bg-gray-100 p-8">
-      <div className="max-w-3xl mx-auto bg-white rounded-lg shadow-md p-6">
-        <h1 className="text-4xl font-bold text-green-700 mb-2">
-          ZX-10R Maintenance Log
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-6 py-10">
+      <header>
+        <h1 className="text-3xl font-semibold tracking-tight">
+          バイクメンテナンス
         </h1>
-
-        <p className="text-gray-600 mb-8">
-          Motorcycle Maintenance Record
+        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+          車両の走行距離と、交換後に走った距離を確認します。
         </p>
-
-        <h2 className="text-2xl font-semibold mb-4">
-          Latest Maintenance
-        </h2>
-
-        <ul className="space-y-2 text-lg">
-          <li>✅ Chain Cleaning</li>
-          <li>✅ Chain Lubrication</li>
-          <li>✅ Tire Pressure Check</li>
-        </ul>
-
-        <div className="mt-8 p-4 bg-green-50 rounded">
-          <p className="font-semibold">
-            Mileage: 23,000 km
-          </p>
-        </div>
-      </div>
+      </header>
+      <BikeSummary bike={dashboard.bike} />
+      <IntervalList intervals={dashboard.intervals} />
+      <HistoryList records={dashboard.history} />
     </main>
   );
 }
