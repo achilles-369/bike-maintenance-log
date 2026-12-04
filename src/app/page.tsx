@@ -3,6 +3,8 @@ import { IntervalList } from "@/components/dashboard/interval-list";
 import { HistoryList } from "@/components/maintenance/history-list";
 import { getDashboard } from "@/data/get-dashboard";
 
+export const instant = false;
+
 export default async function Home() {
   const dashboard = await getDashboard("bike-zx10r");
 
