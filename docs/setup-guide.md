@@ -538,6 +538,219 @@ CRUD
 
 ---
 
+# 20. Prisma Client生成
+
+Prisma ClientはアプリケーションからDBを操作するためのライブラリ。
+
+実行
+
+```bash
+npx prisma generate
+```
+
+成功例
+
+```text
+✔ Generated Prisma Client (7.10.1)
+```
+
+生成先
+
+```text
+src/generated/prisma
+```
+
+※生成物のためGit管理しない
+
+```gitignore
+/src/generated/prisma
+```
+
+---
+
+# 21. PostgreSQL Adapter導入
+
+Prisma 7では PostgreSQL 接続用 Adapter を利用する。
+
+インストール
+
+```bash
+npm install @prisma/adapter-pg pg
+```
+
+役割
+
+```text
+Prisma Client
+↓
+Adapter
+↓
+PostgreSQL
+```
+
+---
+
+# 22. Seed作成
+
+Seedとは
+
+```text
+初期データ投入スクリプト
+```
+
+のこと。
+
+作成ファイル
+
+```text
+prisma/seed.ts
+```
+
+---
+
+## Seed実行
+
+実行
+
+```bash
+npx tsx prisma/seed.ts
+```
+
+結果
+
+```text
+Bike
+1件
+
+MaintenanceRecord
+4件
+```
+
+投入成功。
+
+---
+
+# 23. Prisma Studio確認
+
+起動
+
+```bash
+npx prisma studio
+```
+
+ブラウザ
+
+```text
+http://localhost:5555
+```
+
+---
+
+## 確認項目
+
+```text
+_prisma_migrations
+
+Bike
+
+MaintenanceRecord
+```
+
+---
+
+## 確認結果
+
+```text
+✅ テーブル作成成功
+
+✅ カラム作成成功
+
+✅ Seedデータ確認成功
+```
+
+---
+
+# 24. .gitignore更新
+
+追加
+
+```gitignore
+# AI tools
+.agents/
+.claude/
+.windsurf/
+skills-lock.json
+```
+
+目的
+
+```text
+開発支援ツール固有ファイルの除外
+```
+
+---
+
+# 25. Vercelデプロイ時の注意
+
+発生したエラー
+
+```text
+Cannot find module '../src/generated/prisma/client'
+```
+
+原因
+
+```text
+src/generated/prisma
+```
+
+は生成物でありGit管理していないため。
+
+---
+
+## 解決策
+
+生成物はコミットしない。
+
+tsconfig.json に以下を追加する。
+
+```json
+{
+  "exclude": [
+    "node_modules",
+    "prisma/seed.ts"
+  ]
+}
+```
+
+理由
+
+```text
+seed.ts は開発用スクリプト
+
+本番ビルド対象ではない
+```
+
+---
+
+## ビルド確認
+
+ローカル確認
+
+```bash
+npm run build
+```
+
+成功例
+
+```text
+Compiled successfully
+Finished TypeScript
+Generating static pages
+```
+
+---
+
 # CRUDとは
 
 Create
@@ -597,7 +810,24 @@ Delete
 ✅ Bikeテーブル作成
 ✅ MaintenanceRecordテーブル作成
 
-⬜ Seed
+✅ Prisma Generate
+
+✅ PostgreSQL Adapter導入
+
+✅ Seed作成
+✅ Seed実行
+
+✅ Prisma Studio確認
+
+✅ 初期データ投入
+
+✅ .gitignore整備
+
+✅ Vercelビルド確認
+
+⬜ Prisma経由Read
+
+⬜ モックデータ撤去
 
 ⬜ Create
 ⬜ Update
@@ -610,9 +840,34 @@ Delete
 
 # 次回やること
 
-## Seed作成
+## Prisma経由Read
 
-DBへ初期データ投入。
+現在
+
+```text
+page.tsx
+↓
+getDashboard()
+↓
+bikes.ts
+maintenance-records.ts
+```
+
+次回
+
+```text
+page.tsx
+↓
+getDashboard()
+↓
+Prisma
+↓
+Neon
+```
+
+へ変更する。
+
+---
 
 ## モックデータ撤去
 
@@ -635,13 +890,29 @@ Neon
 
 から取得するよう変更する。
 
+---
+
 ## CRUD実装
+
+Create
 
 ```text
 整備履歴登録
+```
+
+Update
+
+```text
 整備履歴編集
+```
+
+Delete
+
+```text
 整備履歴削除
 ```
+
+---
 
 ## 認証
 
@@ -671,4 +942,30 @@ Prisma
 PostgreSQL(Neon)
 ```
 
-の基本構成を構築し、DBテーブル作成まで完了した。
+の基本構成を構築し、
+
+```text
+✅ Migration
+✅ Prisma Client Generate
+✅ Seed
+✅ Prisma Studio
+✅ 初期データ投入
+```
+
+まで完了した。
+
+現在は
+
+```text
+環境構築フェーズ完了
+
+次
+↓
+PrismaでDBから取得
+↓
+モックデータ卒業
+↓
+CRUD実装
+```
+
+の段階まで到達している。
