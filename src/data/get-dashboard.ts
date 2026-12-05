@@ -23,8 +23,6 @@ export async function getDashboard(bikeId: string): Promise<DashboardView> {
     performedOn: record.performedOn.toISOString().split("T")[0],
   }));
 
-  console.log("history:", history);
-
   return {
     bike: {
       id: bike.id,

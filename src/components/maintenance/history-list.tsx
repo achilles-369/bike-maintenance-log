@@ -1,5 +1,6 @@
 import { HistoryItem } from "@/components/maintenance/history-item";
 import type { MaintenanceRecord } from "@/types/maintenance-record";
+import { MaintenanceForm } from "@/components/maintenance/maintenance-form";
 
 type HistoryListProps = {
   records: MaintenanceRecord[];
@@ -22,6 +23,7 @@ export function HistoryList({ records }: HistoryListProps) {
   return (
     <section>
       <h2 className="text-lg font-semibold tracking-tight">整備履歴</h2>
+      <MaintenanceForm />
       {sortedRecords.length === 0 ? (
         <p className="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
           整備履歴はまだありません。

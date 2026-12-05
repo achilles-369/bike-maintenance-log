@@ -1,5 +1,6 @@
 import { workTypeLabels } from "@/data/work-types";
 import type { MaintenanceRecord } from "@/types/maintenance-record";
+import { DeleteButton } from "@/components/maintenance/delete-button";
 
 type HistoryItemProps = {
   record: MaintenanceRecord;
@@ -29,6 +30,9 @@ export function HistoryItem({ record }: HistoryItemProps) {
           {record.note}
         </p>
       </div>
+      <DeleteButton
+        id={record.id}
+      />
     </li>
   );
 }
