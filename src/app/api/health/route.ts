@@ -7,6 +7,10 @@ export async function GET() {
     },
     {
       status: 404,
+      headers: {
+        "bike": "ZX10R",
+        "X-Learning": "HTTP-Header",
+      },
     },
   );
 }
